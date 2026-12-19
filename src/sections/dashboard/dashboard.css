@@ -1,0 +1,159 @@
+/* ============================================================
+   Dashboard section styles
+   Owner: teammate A (dashboard)
+   ============================================================ */
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 28px;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(900px 300px at 0% 0%, rgba(99, 102, 241, 0.16), transparent 70%),
+    var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
+}
+.status-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.quick-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hero__eyebrow {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.hero__title {
+  margin-top: 6px;
+  font-size: 1.75rem;
+}
+.hero__subtitle {
+  margin-top: 6px;
+  color: var(--text-soft);
+  max-width: 56ch;
+}
+.hero__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.status-bar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+.status-bar__label {
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.status-bar__label::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bar-color, var(--accent));
+}
+.status-bar__label--todo {
+  --bar-color: #94a3b8;
+}
+.status-bar__label--progress {
+  --bar-color: #f59e0b;
+}
+.status-bar__label--done {
+  --bar-color: #10b981;
+}
+.status-bar__value {
+  font-weight: 600;
+  color: var(--text-soft);
+}
+.status-bar__track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.status-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+.status-bar__fill--todo {
+  background: #94a3b8;
+}
+.status-bar__fill--progress {
+  background: #f59e0b;
+}
+.status-bar__fill--done {
+  background: #10b981;
+}
+.quick-nav__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.quick-nav__item:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.quick-nav__item span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.completion {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.completion__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  color: var(--text-soft);
+}
+
+/* ---------- Full course and task lists on the dashboard ----------
+   Both lists reuse the app's existing pieces: the course list is a
+   .mini-list inside a .card, the task list reuses .task-table from the
+   Tasks section. Only the padding of the flush card header and the column
+   count (no status select or action buttons here) are dashboard-specific. */
+.dash-flush-head {
+  padding: 16px 20px 0;
+}
+.dash-empty {
+  padding: 0 20px 16px;
+}
+.dash-tasks .task-table__row {
+  grid-template-columns: minmax(0, 1fr) 112px 84px 112px;
+}
+@media (max-width: 760px) {
+  .dash-tasks .task-table__row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .dash-tasks .task-table__due {
+    display: none;
+  }
+}
