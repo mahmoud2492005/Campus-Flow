@@ -1,0 +1,196 @@
+/* ============================================================
+   Courses section styles (list + course details)
+   Owner: teammate B (courses)
+   ============================================================ */
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+.course-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--course-accent, #6366f1);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.course-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.course-card--indigo {
+  --course-accent: #6366f1;
+}
+.course-card--teal {
+  --course-accent: #14b8a6;
+}
+.course-card--amber {
+  --course-accent: #f59e0b;
+}
+.course-card--rose {
+  --course-accent: #f43f5e;
+}
+.course-card--sky {
+  --course-accent: #0ea5e9;
+}
+.course-card--violet {
+  --course-accent: #8b5cf6;
+}
+.course-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.course-card__tools {
+  display: flex;
+  gap: 2px;
+  opacity: 0.65;
+  transition: opacity 0.15s ease;
+}
+.course-card:hover .course-card__tools {
+  opacity: 1;
+}
+.course-card__title {
+  font-size: 1.05rem;
+  margin-top: 2px;
+}
+.course-card__title a:hover {
+  color: var(--accent);
+}
+.course-card__instructor {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.course-card__description {
+  font-size: 0.84rem;
+  color: var(--text-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 3.9em;
+}
+.course-card__footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.course-card__stat {
+  flex: 1;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.progress {
+  margin-top: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.progress__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--course-accent, var(--accent));
+  transition: width 0.4s ease;
+}
+.task-list {
+  display: flex;
+  flex-direction: column;
+}
+.task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.task-row:last-child {
+  border-bottom: 0;
+}
+.task-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.task-row__title {
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+.task-row__title:hover {
+  color: var(--accent);
+}
+.task-row__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.detail-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--course-accent, #6366f1);
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
+}
+.detail-hero--indigo {
+  --course-accent: #6366f1;
+}
+.detail-hero--teal {
+  --course-accent: #14b8a6;
+}
+.detail-hero--amber {
+  --course-accent: #f59e0b;
+}
+.detail-hero--rose {
+  --course-accent: #f43f5e;
+}
+.detail-hero--sky {
+  --course-accent: #0ea5e9;
+}
+.detail-hero--violet {
+  --course-accent: #8b5cf6;
+}
+.detail-hero__main h2 {
+  margin-top: 12px;
+  font-size: 1.6rem;
+}
+.detail-hero__chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.detail-hero__instructor {
+  margin-top: 4px;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+.detail-hero__description {
+  margin-top: 12px;
+  color: var(--text-muted);
+  max-width: 70ch;
+}
+.detail-hero__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}

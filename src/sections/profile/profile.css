@@ -1,0 +1,96 @@
+/* ============================================================
+   Profile & settings section styles
+   Owner: teammate D (profile + preferences)
+   ============================================================ */
+
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
+}
+.profile-hero h3 {
+  font-size: 1.2rem;
+}
+.profile-hero__stats {
+  margin-left: auto;
+  display: flex;
+  gap: 26px;
+}
+.profile-hero__stats div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.profile-hero__stats strong {
+  font-size: 1.3rem;
+}
+.profile-hero__stats span {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.theme-option:hover {
+  border-color: var(--accent);
+}
+.theme-option--active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.theme-option strong {
+  display: block;
+  font-size: 0.9rem;
+}
+.theme-option small {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+.theme-option__preview {
+  width: 40px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  flex: none;
+}
+.theme-option__preview--light {
+  background: linear-gradient(135deg, #ffffff 40%, #dfe3ff 100%);
+  border-color: #b9bfd6;
+}
+.theme-option__preview--dark {
+  background: linear-gradient(135deg, #1b2130 40%, #0d1017 100%);
+}
+@media (max-width: 640px) {
+  .profile-hero__stats {
+      margin-left: 0;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+  .theme-options {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+}
